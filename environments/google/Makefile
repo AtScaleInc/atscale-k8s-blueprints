@@ -243,9 +243,14 @@ delete-cluster:
 	@echo "WARNING: This will destroy ALL resources including any databases and data."
 	@read -p "Are you sure? (yes/no): " CONFIRM; \
 	if [ "$$CONFIRM" = "yes" ]; then \
-		terraform destroy; \
-		echo ""; \
-		echo "Cluster deleted successfully."; \
+		if terraform destroy; then \
+			echo ""; \
+			echo "Cluster deleted successfully."; \
+		else \
+			echo ""; \
+			echo "terraform destroy failed - some resources may still exist. See the errors above."; \
+			exit 1; \
+		fi; \
 	else \
 		echo "Cancelled."; \
 	fi
